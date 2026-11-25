@@ -3,7 +3,8 @@ Sub 拍卖
     日志 "资产低于百万会自动领取低保"
     日志 "在低保领取完之前每4局出售白绿蓝藏品"
     日志 "资产超过百万或者低保领完之后"
-    日志 "每6局出售红色以下藏品"
+    日志 "拍下藏品后会去仓库出售你要出售的藏品"
+    日志 "资产不足时会自动换低级场修改预设价格"
     Rem 重开
     For 4
         多点找色 1202,18,1422,120,"4681D7","7|0|C3D5F4,11|6|0065CE,4|7|028AE4,0|8|2591E2,14|12|8EA9C8,8|13|76D7F9,3|15|68C9EA",0.9//主页金贝珠
@@ -64,7 +65,7 @@ Sub 拍卖
         主循环次数 = 主循环次数 + 1
         TracePrint "主循环次数"&主循环次数
         If 主循环次数 > 666 Then 
-        移动点击 695,714,100
+            移动点击 695,714,100
             主循环次数=0
             主页1 
             Goto 重开
@@ -82,7 +83,8 @@ Sub 拍卖
                     当前回合 = 0
                     主循环次数=0
                     藏品多=0
-                    总场次=总场次+1
+                    总场次 = 总场次 + 1
+                    手动接手 = - 1
                     /////领低保,出售藏品
                     次数 = 次数 + 1
                     TracePrint "次数"&次数
@@ -124,233 +126,276 @@ Sub 拍卖
                                     移动点击 695,714,100
                                 End If
                             Next
-
                         End If
                     End If
                     If 次数 > 16 Then 
-                        Delay 1000
-                        日志 "资产不足 切换会场"
-                        MoveTo W + 1761, H+608
-                        Delay 100
-                        LeftClick 1
-                        Delay 1500
-                        MoveTo W + 468, H+570
-                        Delay 100
-                        LeftClick 1
-                        Delay 1500
                         次数=0
+                        Delay 1000
+                        主页1
                     End If
-                    If 次数 = 6 Then 
-                        If Form1.CheckBox57.Value = 1 Then 
-                            Delay 1000
-                            日志 "出售藏品"
-                            MoveTo W + 461, H+952
-                            Delay 100
-                            LeftClick 1
-                            Delay 900
-                            If 即可截图 = 1 Then 
-                            Else 
+                    If Len(Form1.InputBox出售藏品.Text) > 10 or 资产过百万 = 0 Then 
+                    If 拍到藏品 = 1 Then 
+                    拍到藏品=0
+                        Delay 1000
+                        日志 "出售藏品"
+                        MoveTo W + 533, H+952
+                        Delay 100
+                        LeftClick 1
+                        Delay 900
+                        If 即可截图 = 1 Then 
+                        Else 
                             即可截图=1
                             Call Plugin.Pic.PrintScreen(W + 0, H + 0, W + 1920, H + 1080, "C:\异环\即可仓库" & Year(NOW) & Right("0" & Month(Now), 2) & Right("0" & Day(Now), 2) & Right("0" & Hour(Now), 2) & Right("0" & Minute(Now), 2) & Right("0" & Second(Now), 2) &".jpg")
-                            End If
-                            If 低保领完了 = 1 or 资产过百万 = 1 Then 
-                                If Form1.CheckBox60.Value = 1 Then 
-                                    For 16
-                                        //最爱的披萨, U盘, 几何摆件, 混沌迷核, 吨吨锤, 家用游戏机, 古旧摆钟, 白龙王, 细颈连纹瓶, 薯条, 摇星, 一簇幽火, 鸣佩, 永生花环, 排球, 翡翠, 赛车模型, 酥酥酥, 他山之石, 九格小食
-                                        If Form1.CheckBox65.Value = 1 Then 
-                                            多点找色 1262, 264, 1828, 832,"9F9686","-39|4|AAA597,18|13|9F9584,-37|18|B4B09D,15|41|655147,-4|60|6B554A",0.8//手提箱
-                                            If X > 0 Then 
-                                                移动点击 X - W, Y - H, 800
-                                                移动点击 960, 734, 1500
-                                                移动点击 960, 734, 1000
-                                            End If
-                                            多点找色 1262, 264, 1828, 832,"403539","45|10|CFDDE7,-2|17|94D2F7,19|24|B0CEE1,-16|29|483C3E,4|34|9CCEE7",0.8//门禁卡
-                                            If X > 0 Then 
-                                                移动点击 X - W, Y - H, 800
-                                                移动点击 960, 734, 1500
-                                                移动点击 960, 734, 1000
-                                            End If
-                                            多点找色 1262, 264, 1828, 832,"3E3B40","-43|22|575457,18|27|64453A,35|34|735994,-21|49|848284,5|49|231944",0.8//便携屏
-                                            If X > 0 Then 
-                                                移动点击 X - W, Y - H, 800
-                                                移动点击 960, 734, 1500
-                                                移动点击 960, 734, 1000
-                                            End If
-                                            多点找色 1262, 264, 1828, 832,"332D32","21|0|312C31,50|0|312A2D,73|0|2B262B,196|5|301CAB,173|6|96DFFD",0.8//权柄
-                                            If X > 0 Then 
-                                                移动点击 X - W, Y - H, 800
-                                                移动点击 960, 734, 1500
-                                                移动点击 960, 734, 1000
-                                            End If
-                                            多点找色 1262, 264, 1828, 832,"220969","20|0|220969,10|5|FFEBDF,5|15|F7B38D,13|18|ECC4C6,-1|27|290D7B,21|27|290D7B",0.8//泪滴
-                                            If X > 0 Then 
-                                                移动点击 X - W, Y - H, 800
-                                                移动点击 960, 734, 1500
-                                                移动点击 960, 734, 1000
-                                            End If
-                                            多点找色 1262, 264, 1828, 832,"30A2ED","9|9|227FDE,-18|23|3838DA,7|24|220969,-22|31|E3EAE8,-5|32|2923DC",0.8//辣条
-                                            If X > 0 Then 
-                                                移动点击 X - W, Y - H, 800
-                                                移动点击 960, 734, 1500
-                                                移动点击 960, 734, 1000
-                                            End If
-                                        End If
-                                        多点找色 1262, 264, 1828, 832, "EFFF00", "30|0|FF0052,16|1|F7FB1D,21|3|CA04F6,-13|18|FF5001", 0.8//最爱的披萨
-                                        If X > 0 Then 
-                                            移动点击 X - W, Y - H, 800
-                                            移动点击 960, 734, 1500
-                                            移动点击 960, 734, 1000
-                                        End If
-                                        多点找色 1262, 264, 1828, 832,"845ECE","53|6|C3B1F7,22|47|B58EDC,50|52|A57ED6,50|53|A47CD5,97|65|9C68BB,100|126|9B4DBA",0.8//猪
-                                        If X > 0 Then 
-                                            移动点击 X - W, Y - H, 800
-                                            移动点击 960, 734, 1500
-                                            移动点击 960, 734, 1000
-                                        End If
-                                        多点找色 1262, 264, 1828, 832,"DE9A9C","12|42|FFFFBD,82|44|AD6531,80|97|2A39FA,-1|108|202DFF,26|130|1713F0",0.8//鲸
-                                        If X > 0 Then 
-                                            移动点击 X - W, Y - H, 800
-                                            移动点击 960, 734, 1500
-                                            移动点击 960, 734, 1000
-                                        End If
-                                        多点找色 1262,264,1828,832,"220969","6|5|373850,27|7|262323,39|7|98773A,15|11|211D1E,-11|16|B8EDFF",0.8//U盘
-                                        If X > 0 Then 
-                                            移动点击 X - W, Y - H, 800
-                                            移动点击 960, 734, 1500
-                                            移动点击 960, 734, 1000
-                                        End If
-                                        多点找色 1262,264,1828,832,"7BDBF8","1|7|208DDD,-7|11|3CADD9,7|13|85C2D0,3|32|492437,-8|34|622B1F",0.8//几何摆件
-                                        If X > 0 Then 
-                                            移动点击 X - W, Y - H, 800
-                                            移动点击 960, 734, 1500
-                                            移动点击 960, 734, 1000
-                                        End If
-                                        多点找色 1262,264,1828,832,"30108C","-24|7|B7F7FB,-3|7|B0FCFF,-25|22|2E89B5,1|25|1F578E,-26|35|260C73",0.8//混沌迷核
-                                        If X > 0 Then 
-                                            移动点击 X - W, Y - H, 800
-                                            移动点击 960, 734, 1500
-                                            移动点击 960, 734, 1000
-                                        End If
-                                        多点找色 1262,264,1828,832,"80AAC8","11|10|A1F3F7,-18|21|BDB739,34|45|478DE1,-22|79|262C2C,-39|102|327ABD",0.8//吨吨锤
-                                        If X > 0 Then 
-                                            移动点击 X - W, Y - H, 800
-                                            移动点击 960, 734, 1500
-                                            移动点击 960, 734, 1000
-                                        End If
-                                        多点找色 1262,264,1828,832,"453532","-17|17|68564D,58|25|5A4542,-9|82|4F3E3C,33|91|312323,-5|104|FFFEFD",0.8//家用游戏机
-                                        If X > 0 Then 
-                                            移动点击 X - W, Y - H, 800
-                                            移动点击 960, 734, 1500
-                                            移动点击 960, 734, 1000
-                                        End If
-                                        多点找色 1262,264,1828,832,"2C4D8C","27|21|FFFFFF,14|33|FFFFFF,35|71|10234F,19|82|76B7D0,19|99|7DE1F1",0.8//古旧摆钟
-                                        If X > 0 Then 
-                                            移动点击 X - W, Y - H, 800
-                                            移动点击 960, 734, 1500
-                                            移动点击 960, 734, 1000
-                                        End If
-                                        多点找色 1262,264,1828,832,"012EBD","8|4|FFDCA5,15|6|1E04D1,11|17|FFD794,13|30|F7DF94,15|43|F8DE9E",0.8//白龙王
-                                        If X > 0 Then 
-                                            移动点击 X - W, Y - H, 800
-                                            移动点击 960, 734, 1500
-                                            移动点击 960, 734, 1000
-                                        End If
-                                        多点找色 1262,264,1828,832,"FFFFFF","-1|14|F0E0D3,7|29|EFE0A5,12|38|7C2001,4|49|E5C377,-7|57|C6A247",0.8//细颈连纹瓶
-                                        If X > 0 Then 
-                                            移动点击 X - W, Y - H, 800
-                                            移动点击 960, 734, 1500
-                                            移动点击 960, 734, 1000
-                                        End If
-                                        多点找色 1262,264,1828,832,"3DCBF2","0|1|3CCCF2,42|3|2F78DD,2|16|40D3F6,32|33|5CA4DF,3|92|6537B5",0.8//薯条
-                                        If X > 0 Then 
-                                            移动点击 X - W, Y - H, 800
-                                            移动点击 960, 734, 1500
-                                            移动点击 960, 734, 1000
-                                        End If
-                                        多点找色 1262,264,1828,832,"438AD3","-38|38|335BAF,-30|39|436ABD,-17|57|395DB5,-46|59|294091,7|62|C5BCC5",0.8//摇星
-                                        If X > 0 Then 
-                                            移动点击 X - W, Y - H, 800
-                                            移动点击 960, 734, 1500
-                                            移动点击 960, 734, 1000
-                                        End If
-                                        多点找色 1262,264,1828,832,"FFDF98","21|1|D4905C,10|11|FFAE59,32|51|EBD87E,4|55|95B6CD,13|65|606877",0.8//一簇幽火
-                                        If X > 0 Then 
-                                            移动点击 X - W, Y - H, 800
-                                            移动点击 960, 734, 1500
-                                            移动点击 960, 734, 1000
-                                        End If
-                                        多点找色 1262,264,1828,832,"D9EDC5","5|6|C8EE8F,29|6|C5E5A3,-4|9|88B849,26|18|97CC49,18|22|8BB761",0.8//鸣佩
-                                        If X > 0 Then 
-                                            移动点击 X - W, Y - H, 800
-                                            移动点击 960, 734, 1500
-                                            移动点击 960, 734, 1000
-                                        End If
-                                        多点找色 1262,264,1828,832,"7391B5","31|23|7387DD,-4|37|6BB42B,18|43|D1BAEF,-14|49|51BBE8,10|53|7D8DF7",0.8//永生花环
-                                        If X > 0 Then 
-                                            移动点击 X - W, Y - H, 800
-                                            移动点击 960, 734, 1500
-                                            移动点击 960, 734, 1000
-                                        End If
-                                        多点找色 1262,264,1828,832,"7BEFEF","-13|20|5AE3E7,4|22|E78B75,41|31|50CDCC,29|41|B1A8A5,16|44|A74D42",0.8//排球
-                                        If X > 0 Then 
-                                            移动点击 X - W, Y - H, 800
-                                            移动点击 960, 734, 1500
-                                            移动点击 960, 734, 1000
-                                        End If
-                                        多点找色 1262,264,1828,832,"77F1AF","3|14|2BB956,3|30|269D3C,0|75|4A7125,12|76|526921,7|91|525E1E",0.8//翡翠
-                                        If X > 0 Then 
-                                            移动点击 X - W, Y - H, 800
-                                            移动点击 960, 734, 1500
-                                            移动点击 960, 734, 1000
-                                        End If
-                                        多点找色 1262,264,1828,832,"FFFFFF","72|0|FFFFFF,73|10|171464,-12|17|4D45C0,89|26|5A5552,-12|53|4F4EB3",0.8//赛车模型
-                                        If X > 0 Then 
-                                            移动点击 X - W, Y - H, 800
-                                            移动点击 960, 734, 1500
-                                            移动点击 960, 734, 1000
-                                        End If
-                                        多点找色 1262,264,1828,832,"39A9F7","5|6|2762CE,5|7|04299B,-13|13|A9F8FD,-5|17|2BB5F7,9|18|00D7AA",0.8//酥酥酥
-                                        If X > 0 Then 
-                                            移动点击 X - W, Y - H, 800
-                                            移动点击 960, 734, 1500
-                                            移动点击 960, 734, 1000
-                                        End If
-                                        多点找色 1262,264,1828,832,"FFA2DC","9|7|DAB7DD,-6|19|C661A8,-1|19|E9A3C7,6|21|FFFEFF,1|36|EFAAD5",0.8//他山之石
-                                        If X > 0 Then 
-                                            移动点击 X - W, Y - H, 800
-                                            移动点击 960, 734, 1500
-                                            移动点击 960, 734, 1000
-                                        End If
-                                        多点找色 1262,264,1828,832,"82D8FF","29|2|26BA71,-19|8|2147F8,43|13|0F81F6,-5|19|63D1C7,30|22|C2EFFE",0.8//九格小食
-                                        If X > 0 Then 
-                                            移动点击 X - W, Y - H, 800
-                                            移动点击 960, 734, 1500
-                                            移动点击 960, 734, 1000
-                                        End If
-                                        多点找色 1262,264,1828,832,"0D1013","0|70|020405,-1|132|030305,-1|191|030408,-1|247|030408,-1|303|040406,-3|358|05080D,-1|418|0A0F15,-3|466|0C0C0E,-3|507|090B0D",0.9
-                                        If X > 0 Then 
-                                            Exit For
-                                        End If
-                                        MoveTo W + 1553, H + 563
-                                        Delay 100
-                                        MouseWheel - 6
-                                        Delay 500
-                                    Next
-                                End If
-                            End If
-                            移动点击 1680, 952, 700
-                            移动点击 1799, 952, 700
-                            移动点击 1311, 870, 300
-                            移动点击 1405, 870, 300
-                            移动点击 1503, 870, 300
-                            If 低保领完了 = 1 or 资产过百万 = 1 Then 
-                                移动点击 1596, 870, 300
-                                移动点击 1690, 870, 300
-                            End If
-                            移动点击 1671, 952, 2300
-                            移动点击 1671, 952, 2300
-                            移动点击 1834, 61, 1000
                         End If
+                        If Len(Form1.InputBox出售藏品.Text) > 10 Then
+For 16
+    If InStr(Form1.InputBox出售藏品.Text, "古旧手提箱") > 0 Then 
+        早柚找色 1260, 200, 1880, 832, "A29A89","-36|14|ADAC9D,-27|20|BAB6A1,-2|25|A5A594,35|35|AAA18F,40|43|5F4942,-30|45|404C63,4|50|D7F6FF,9|65|6B584F", 0.96, 0, "00FF00", 1 //手提箱
+        If X > 0 Then 
+            移动点击 X - W, Y - H, 1200
+            Call 点击出售
+        End If
+    End If
+    If InStr(Form1.InputBox出售藏品.Text, "未知门禁卡") > 0 Then 
+        早柚找色 1262, 264, 1828, 832,"403539","45|10|CFDDE7,-2|17|94D2F7,19|24|B0CEE1,-16|29|483C3E,4|34|9CCEE7",0.96, 0, "00FF00", 1//门禁卡
+        If X > 0 Then 
+            移动点击 X - W, Y - H, 1200
+            Call 点击出售
+        End If
+    End If
+    If InStr(Form1.InputBox出售藏品.Text, "便携式折叠屏") > 0 Then 
+        早柚找色 1262, 264, 1828, 832,"3E3B40","-43|22|575457,18|27|64453A,35|34|735994,-21|49|848284,5|49|231944",0.96, 0, "00FF00", 1//便携式折叠屏
+        If X > 0 Then 
+            移动点击 X - W, Y - H, 1200
+            Call 点击出售
+        End If
+    End If
+    If InStr(Form1.InputBox出售藏品.Text, "曜目权柄") > 0 Then 
+        早柚找色 1262, 264, 1828, 832,"332D32","21|0|312C31,50|0|312A2D,73|0|2B262B,196|5|301CAB,173|6|96DFFD",0.96, 0, "00FF00", 1//权柄
+        If X > 0 Then 
+            移动点击 X - W, Y - H, 1200
+            Call 点击出售
+        End If
+    End If
+    If InStr(Form1.InputBox出售藏品.Text, "泪滴") > 0 Then 
+        早柚找色 1262, 264, 1828, 832,"FADBCC","-10|3|220969,9|3|220969,-1|10|FFE8D9,5|11|FDDED1,-15|17|260C73,-3|18|FDB798,2|22|EFC3C6,-7|25|E04E44,12|29|240A6D",0.96, 1, "00FF00", 1//泪滴
+        If X > 0 Then
+            移动点击 X - W, Y - H, 1200
+            Call 点击出售
+        End If
+    End If
+    If InStr(Form1.InputBox出售藏品.Text, "酷辣辣辣条") > 0 Then 
+        早柚找色 1260, 200, 1880, 832, "1979EA","7|8|1057C2,-11|10|DEE5E4,-20|13|240A6D,-19|23|3131BF,-23|29|DCDEDC,-24|37|30108C,0|40|220969", 0.96, 0, "00FF00", 1 //辣条
+        If X > 0 Then
+            移动点击 X - W, Y - H, 1200
+            Call 点击出售
+        End If
+    End If
+    If InStr(Form1.InputBox出售藏品.Text, "烟云盏") > 0 Then 
+        早柚找色 1262, 264, 1828, 832, "9E5A80", "27|0|E3AFD3,26|6|A16694,2|12|F6E1CD,13|14|E9C2AD", 0.96, 0, "00FF00", 1//烟云盏
+        If X > 0 Then 
+            移动点击 X - W, Y - H, 1200
+            Call 点击出售
+        End If
+    End If
+    If InStr(Form1.InputBox出售藏品.Text, "最爱的披萨") > 0 Then 
+        早柚找色 1262, 264, 1828, 832, "EFFF00", "30|0|FF0052,16|1|F7FB1D,21|3|CA04F6,-13|18|FF5001", 0.96, 0, "00FF00", 1//最爱的披萨
+        If X > 0 Then 
+            移动点击 X - W, Y - H, 1200
+            Call 点击出售
+        End If
+    End If
+    If InStr(Form1.InputBox出售藏品.Text, "储钱小哼") > 0 Then 
+        早柚找色 1262, 264, 1828, 832,"845ECE","53|6|C3B1F7,22|47|B58EDC,50|52|A57ED6,50|53|A47CD5,97|65|9C68BB,100|126|9B4DBA",0.96, 0, "00FF00", 1//猪
+        If X > 0 Then 
+            移动点击 X - W, Y - H, 1200
+            Call 点击出售
+        End If
+    End If
+    If InStr(Form1.InputBox出售藏品.Text, "鲸歌") > 0 Then 
+        早柚找色 1262, 264, 1828, 832,"DE9A9C","12|42|FFFFBD,82|44|AD6531,80|97|2A39FA,-1|108|202DFF,26|130|1713F0",0.96, 0, "00FF00", 1//鲸
+        If X > 0 Then 
+            移动点击 X - W, Y - H, 1200
+            Call 点击出售
+        End If
+    End If
+    If InStr(Form1.InputBox出售藏品.Text, "图特U盘") > 0 Then 
+        早柚找色 1262,264,1828,832,"220969","6|5|373850,27|7|262323,39|7|98773A,15|11|211D1E,-11|16|B8EDFF",0.96, 0, "00FF00", 1//U盘
+        If X > 0 Then 
+            移动点击 X - W, Y - H, 1200
+            Call 点击出售
+        End If
+    End If
+    If InStr(Form1.InputBox出售藏品.Text, "几何摆件") > 0 Then 
+        早柚找色 1262,264,1828,832,"7BDBF8","1|7|208DDD,-7|11|3CADD9,7|13|85C2D0,3|32|492437,-8|34|622B1F",0.96, 0, "00FF00", 1//几何摆件
+        If X > 0 Then 
+            移动点击 X - W, Y - H, 1200
+            Call 点击出售
+        End If
+    End If
+    If InStr(Form1.InputBox出售藏品.Text, "混沌谜核") > 0 Then 
+        早柚找色 1262,264,1828,832,"30108C","-24|7|B7F7FB,-3|7|B0FCFF,-25|22|2E89B5,1|25|1F578E,-26|35|260C73",0.96, 0, "00FF00", 1//混沌迷核
+        If X > 0 Then 
+            移动点击 X - W, Y - H, 1200
+            Call 点击出售
+        End If
+    End If
+    If InStr(Form1.InputBox出售藏品.Text, "吨吨锤") > 0 Then 
+        早柚找色 1262,264,1828,832,"80AAC8","11|10|A1F3F7,-18|21|BDB739,34|45|478DE1,-22|79|262C2C,-39|102|327ABD",0.96, 0, "00FF00", 1//吨吨锤
+        If X > 0 Then 
+            移动点击 X - W, Y - H, 1200
+            Call 点击出售
+        End If
+    End If
+    If InStr(Form1.InputBox出售藏品.Text, "家用游戏机") > 0 Then 
+        早柚找色 1262,264,1828,832,"453532","-17|17|68564D,58|25|5A4542,-9|82|4F3E3C,33|91|312323,-5|104|FFFEFD",0.96, 0, "00FF00", 1//家用游戏机
+        If X > 0 Then 
+            移动点击 X - W, Y - H, 1200
+            Call 点击出售
+        End If
+    End If
+    If InStr(Form1.InputBox出售藏品.Text, "古旧摆钟") > 0 Then 
+        早柚找色 1262,264,1828,832,"2C4D8C","27|21|FFFFFF,14|33|FFFFFF,35|71|10234F,19|82|76B7D0,19|99|7DE1F1",0.96, 0, "00FF00", 1//古旧摆钟
+        If X > 0 Then 
+            移动点击 X - W, Y - H, 1200
+            Call 点击出售
+        End If
+    End If
+    If InStr(Form1.InputBox出售藏品.Text, "白龙王") > 0 Then 
+        早柚找色 1262,264,1828,832,"012EBD","8|4|FFDCA5,15|6|1E04D1,11|17|FFD794,13|30|F7DF94,15|43|F8DE9E",0.96, 0, "00FF00", 1//白龙王
+        If X > 0 Then 
+            移动点击 X - W, Y - H, 1200
+            Call 点击出售
+        End If
+    End If
+    If InStr(Form1.InputBox出售藏品.Text, "细颈莲纹瓶") > 0 Then 
+        早柚找色 1262,264,1828,832,"FFFFFF","-1|14|F0E0D3,7|29|EFE0A5,12|38|7C2001,4|49|E5C377,-7|57|C6A247",0.96, 0, "00FF00", 1//细颈连纹瓶
+        If X > 0 Then 
+            移动点击 X - W, Y - H, 1200
+            Call 点击出售
+        End If
+    End If
+    If InStr(Form1.InputBox出售藏品.Text, "霜铁交响") > 0 Then 
+        早柚找色 1262,264,1828,832,"3DCBF2","0|1|3CCCF2,42|3|2F78DD,2|16|40D3F6,32|33|5CA4DF,3|92|6537B5",0.96, 0, "00FF00", 1//薯条
+        If X > 0 Then 
+            移动点击 X - W, Y - H, 1200
+            Call 点击出售
+        End If
+    End If
+    If InStr(Form1.InputBox出售藏品.Text, "摇星") > 0 Then 
+        早柚找色 1262,264,1828,832,"438AD3","-38|38|335BAF,-30|39|436ABD,-17|57|395DB5,-46|59|294091,7|62|C5BCC5",0.96, 0, "00FF00", 1//摇星
+        If X > 0 Then 
+            移动点击 X - W, Y - H, 1200
+            Call 点击出售
+        End If
+    End If
+    If InStr(Form1.InputBox出售藏品.Text, "一簇幽火") > 0 Then 
+        早柚找色 1262,264,1828,832,"FFDF98","21|1|D4905C,10|11|FFAE59,32|51|EBD87E,4|55|95B6CD,13|65|606877",0.96, 0, "00FF00", 1//一簇幽火
+        If X > 0 Then 
+            移动点击 X - W, Y - H, 1200
+            Call 点击出售
+        End If
+    End If
+    If InStr(Form1.InputBox出售藏品.Text, "鸣佩") > 0 Then 
+        早柚找色 1262,264,1828,832,"D9EDC5","5|6|C8EE8F,29|6|C5E5A3,-4|9|88B849,26|18|97CC49,18|22|8BB761",0.96, 0, "00FF00", 1//鸣佩
+        If X > 0 Then 
+            移动点击 X - W, Y - H, 1200
+            Call 点击出售
+        End If
+    End If
+    If InStr(Form1.InputBox出售藏品.Text, "永生花环") > 0 Then 
+        早柚找色 1262,264,1828,832,"7391B5","31|23|7387DD,-4|37|6BB42B,18|43|D1BAEF,-14|49|51BBE8,10|53|7D8DF7",0.96, 0, "00FF00", 1//永生花环
+        If X > 0 Then 
+            移动点击 X - W, Y - H, 1200
+            Call 点击出售
+        End If
+    End If
+    If InStr(Form1.InputBox出售藏品.Text, "崭新限量排球") > 0 Then 
+        早柚找色 1262,264,1828,832,"7BEFEF","-13|20|5AE3E7,4|22|E78B75,41|31|50CDCC,29|41|B1A8A5,16|44|A74D42",0.96, 0, "00FF00", 1//排球
+        If X > 0 Then 
+            移动点击 X - W, Y - H, 1200
+            Call 点击出售
+        End If
+    End If
+    If InStr(Form1.InputBox出售藏品.Text, "莹碧翡翠") > 0 Then 
+        早柚找色 1262,264,1828,832,"77F1AF","3|14|2BB956,3|30|269D3C,0|75|4A7125,12|76|526921,7|91|525E1E",0.96, 0, "00FF00", 1//翡翠
+        If X > 0 Then 
+            移动点击 X - W, Y - H, 1200
+            Call 点击出售
+        End If
+    End If
+    If InStr(Form1.InputBox出售藏品.Text, "K01模型") > 0 Then 
+        早柚找色 1262,264,1828,832,"FFFFFF","72|0|FFFFFF,73|10|171464,-12|17|4D45C0,89|26|5A5552,-12|53|4F4EB3",0.96, 0, "00FF00", 1//K01模型
+        If X > 0 Then 
+            移动点击 X - W, Y - H, 1200
+            Call 点击出售
+        End If
+    End If
+    If InStr(Form1.InputBox出售藏品.Text, "酥酥酥天丼") > 0 Then 
+        早柚找色 1262,264,1828,832,"39A9F7","5|6|2762CE,5|7|04299B,-13|13|A9F8FD,-5|17|2BB5F7,9|18|00D7AA",0.96, 0, "00FF00", 1//酥酥酥
+        If X > 0 Then 
+            移动点击 X - W, Y - H, 1200
+            Call 点击出售
+        End If
+    End If
+    If InStr(Form1.InputBox出售藏品.Text, "他山之石") > 0 Then 
+        早柚找色 1262,264,1828,832,"AA477C","-9|9|220969,1|13|FBA4D6,10|23|F2C6E8,-14|26|2C0E82,6|33|FFFFFF,14|42|FDBFF5,24|44|37149D",0.96, 1, "00FF00", 1//他山之石
+        If X > 0 Then 
+            移动点击 X - W, Y - H, 1200
+            Call 点击出售
+        End If
+    End If
+    If InStr(Form1.InputBox出售藏品.Text, "九格小食") > 0 Then 
+        早柚找色 1262,264,1828,832,"82D8FF","29|2|26BA71,-19|8|2147F8,43|13|0F81F6,-5|19|63D1C7,30|22|C2EFFE",0.96, 0, "00FF00", 1//九格小食
+        If X > 0 Then 
+            移动点击 X - W, Y - H, 1200
+            Call 点击出售
+        End If
+    End If
+    If InStr(Form1.InputBox出售藏品.Text, "家用电影机") > 0 Then 
+        早柚找色 1262,264,1828,832,"9A827A","13|19|69554E,8|35|907872,105|36|5C4841,107|55|220969,17|85|A9732D,108|85|4E3930,60|101|513936,-8|104|65483F",0.96, 0, "00FF00", 1//家用电影机
+        If X > 0 Then 
+            移动点击 X - W, Y - H, 1200
+            Call 点击出售
+        End If
+    End If
+    If InStr(Form1.InputBox出售藏品.Text, "乐园巧克力") > 0 Then 
+        早柚找色 1262,264,1828,832,"A7E1F0","0|36|2A438C,-27|49|A8DBEE,-2|73|31407B,41|78|67AAE8,-37|79|85CBE9,41|79|6AB2E4,40|95|2E2D55,-37|96|414988,1|96|2F3260",0.96, 0, "00FF00", 1//乐园巧克力
+        If X > 0 Then 
+            移动点击 X - W, Y - H, 1200
+            Call 点击出售
+        End If
+    End If
+    If InStr(Form1.InputBox出售藏品.Text, "守望者") > 0 Then 
+        早柚找色 1262,264,1828,832,"220969","-3|10|9CADBA,13|23|9BA9B4,-7|36|536475,16|53|CEDBE3,19|63|30108B,-14|68|7893A6,13|99|BFD1DC,14|107|220969",0.96, 0, "00FF00", 1//守望者
+        If X > 0 Then 
+            移动点击 X - W, Y - H, 1200
+            Call 点击出售
+        End If
+    End If
+    多点找色 1262,264,1828,832,"0D1013","0|70|020405,-1|132|030305,-1|191|030408,-1|247|030408,-1|303|040406,-3|358|05080D,-1|418|0A0F15,-3|466|0C0C0E,-3|507|090B0D",0.9
+    If X > 0 Then 
+        Exit For
+    End If
+    MoveTo W + 1553, H + 563
+    Delay 100
+    MouseWheel - 6
+    Delay 500
+Next
+                        End If
+                        移动点击 1680, 952, 700
+                        移动点击 1799, 952, 700
+                        移动点击 1311, 870, 100
+                        移动点击 1405, 870, 100
+                        移动点击 1503, 870, 100
+                        If 低保领完了 = 1 or 资产过百万 = 1 Then 
+                            移动点击 1596, 870, 100
+                            移动点击 1690, 870, 100
+                        End If
+                        移动点击 1671, 952, 2000
+                        移动点击 1671, 952, 2000
+                        移动点击 1834, 61, 1000
+                    End If
                     End If
                     /////
                     日志 "开始匹配"
@@ -424,30 +469,65 @@ Sub 拍卖
             日志 "实际价值" & 实际价值
             If 实际价值+1>10000000
                 If Form1.CheckBox59.Value = 1 Then //截图
+                    For 16
+                        多点找色 1238,486,1299,587,"C8CBCA","0|6|CCCFCC,0|12|CCCECF,0|16|CFD3D2",0.6
+                        If X > 0 Then 
+                            Delay 500
+                        Else 
+                            Exit For
+                        End If
+                    Next
                     Call Plugin.Pic.PrintScreen(W + 0, H + 0, W + 1920, H + 1080, "C:\异环\即可千万" & Year(NOW) & Right("0" & Month(Now), 2) & Right("0" & Day(Now), 2) & Right("0" & Hour(Now), 2) & Right("0" & Minute(Now), 2) & Right("0" & Second(Now), 2) &".jpg")
                 End If
             End If
+            数字识别 976, 980, 1182, 1044, 1
+            果盘数字=数字
+            If 数字 > 0 Then 
+            	日志 "果盘:" & 果盘数字
+            Else 
+             	果盘数字=0
+            End If
+            If 果盘数字 > 1000000 Then 
+                        Call Plugin.Pic.PrintScreen(W + 0, H + 0, W + 1920, H + 1080, "C:\异环\即可果盘" & Year(NOW) & Right("0" & Month(Now), 2) & Right("0" & Day(Now), 2) & Right("0" & Hour(Now), 2) & Right("0" & Minute(Now), 2) & Right("0" & Second(Now), 2) &".jpg")
+            End If
             多点找色 1644, 812, 1781, 946, "BBBBBB", "-22|2|B5B6B5,1|10|A5A6A5,-24|16|9A9A9A,-3|17|979797", 0.8//出售
             If X > 0 Then 
-                当前盈利 = 实际价值 - 当前出价
+                当前盈利 = 实际价值 - 实际出价 + 果盘数字
                 总盈利 = 总盈利 + 当前盈利
-                日志 "本局盈利"&当前盈利&"总盈利" & 总盈利
+                日志 "本局盈利" & 当前盈利 & "总盈利" & 总盈利
+                拍到藏品=1
                 If 实际价值+1<10000000
                     If Form1.CheckBox59.Value = 1 Then //截图
+                        For 16
+                            多点找色 1238,486,1299,587,"C8CBCA","0|6|CCCFCC,0|12|CCCECF,0|16|CFD3D2",0.6
+                            If X > 0 Then 
+                                Delay 500
+                            Else 
+                                Delay 500
+                                Exit For
+                            End If
+                        Next
                         Call Plugin.Pic.PrintScreen(W + 0, H + 0, W + 1920, H + 1080, "C:\异环\即可落槌" & Year(NOW) & Right("0" & Month(Now), 2) & Right("0" & Day(Now), 2) & Right("0" & Hour(Now), 2) & Right("0" & Minute(Now), 2) & Right("0" & Second(Now), 2) &".jpg")
                     End If
                 End If
                 If 资产过百万 = 0 Then //低保 取消橙色
                     移动点击 1741, 808, 1000
+                    移动点击 1641, 808, 1000
                 Else 
-                    If 实际价值+1 < Form1.InputBox13.Text/1 Then  //红色也选
-                        移动点击 1836, 808, 1000
-                    End If 
+                    早柚找色 1260, 200, 1880, 832, "1979EA","7|8|1057C2,-11|10|DEE5E4,-20|13|240A6D,-19|23|3131BF,-23|29|DCDEDC,-24|37|30108C,0|40|220969", 0.92, 0, "00FF00", 1 //辣条
+                    If X > 0 and Form1.InputBox5.Text = 9998 Then 
+                    Else
+                        If 实际价值 + 1 < Form1.InputBox13.Text / 1 Then //红色也选
+                            移动点击 1836, 808, 1000
+                        End If 
+                    End If
                 End If
                 移动点击 1722, 883, 2500
                 移动点击 1751, 1004, 1500
             Else 
-                日志 "总盈利" & 总盈利
+            总盈利 = 总盈利 + 果盘数字
+                日志 "总盈利" & 总盈利+果盘数字
+                拍到藏品=0
             End If
             Delay 1000
             MoveTo W+1750, H+1010
@@ -460,6 +540,9 @@ Sub 拍卖
         End If
         //出价
         多点找色 1696,983,1775,1028,"2C2C2C","-39|1|2C2C2C,-26|2|D3D3D3,-35|3|D4D4D4,-21|3|323232,0|5|D3D3D3,5|5|2C2C2C,-12|7|2C2C2C,-26|13|D2D2D2,-3|13|2C2C2C,-35|14|D7D7D7,-21|18|2C2C2C,4|18|2C2C2C,-30|19|2C2C2C",0.8
+        If 手动接手 = 1 Then 
+            X = - 1 
+        End If
         If X > 0 Then 
             主循环次数 = 0
             If 次数 > 5 Then 
@@ -487,11 +570,30 @@ Sub 拍卖
                     If pos = 4 Then 移动点击 400, 700, 500
                     If pos = 5 Then 移动点击 400, 830, 500
                     移动点击 410, 968, 500
-                    移动点击 691, 153, 500
+                    移动点击 691, 153, 3500
                 End If
+            Else 
+            Delay Plugin.Plug365New.RndStart(7000, 8000) 
             End If
-            Delay Plugin.Plug365New.RndStart(6000, 7000)
+            多点找色 923,936,1028,968,"CECECE","-14|1|CECECE,17|2|CECECE,59|2|CECECE,34|3|-CECECE,17|4|-CECECE,29|5|CECECE,38|5|CECECE,58|5|-CECECE,53|6|-CECECE,6|7|CECECE,-11|9|CECECE,16|9|-CECECE,49|9|CECECE,35|11|-CECECE,-8|14|CECECE",0.9 //紧迫危机
+            If X > 0 Then 
+            日志 "紧迫危机"
+            Else 
+            Delay Plugin.Plug365New.RndStart(4000, 6000) 
+            End If
             当前估价 = 即可落槌识别(W + 1483, H + 138, W + 1828, H + 196, 0.9)
+            日志 当前估价
+            //数字识别 1483, 138, 1828, 196, 1
+            数字估价 = Plugin.zaoyo.ReadNumber(W + 1618, H + 138, W + 1828, H + 196, 0, "C:\异环")
+            TracePrint 数字估价
+            数字 = Split(数字估价, "|")(0)/1
+            If 数字 < 0 Then 
+                Delay 300
+                数字识别 1620, 138, 1828, 196, 1	
+            End If
+            If 数字 < 当前估价 Then 
+            	当前估价=数字
+            End If
             多点找色EX 1590, 139, 1824, 159, "4FA2FF", "1|0|4FA2FF", 0.9, 0//数字结尾坐标
             If X - W < 1750 and 当前估价 > 1000000 Then //判断数字长度 防止识别错误
                 当前估价=Form1.InputBox2.Text / 1	
@@ -499,214 +601,182 @@ Sub 拍卖
             If X - W < 1771 and 当前估价 > 10000000 Then 
                 当前估价=Form1.InputBox2.Text / 1
             End If
-            If 当前估价 > 4000000 Then //超过1000万两次验证
-                Delay 2000
-                当前估价 = 即可落槌识别(W + 1483, H + 138, W + 1828, H + 196, 0.9)
-                If 当前估价 > 30000000 Then 
-                    当前估价 = 30000000
+//            If 当前估价 > 4000000 Then //超过1000万两次验证
+//                Delay 200
+//                当前估价 = 即可落槌识别(W + 1483, H + 138, W + 1828, H + 196, 0.9)
+//                If 当前估价 > 30000000 Then 
+//                    当前估价 = 30000000
+//                End If
+//            End If
+            If 当前估价 > 5000000 Then 
+                日志 "发现大红了"
+                藏品多 = 1
+                多点找色 923,936,1028,968,"CECECE","-14|1|CECECE,17|2|CECECE,59|2|CECECE,34|3|-CECECE,17|4|-CECECE,29|5|CECECE,38|5|CECECE,58|5|-CECECE,53|6|-CECECE,6|7|CECECE,-11|9|CECECE,16|9|-CECECE,49|9|CECECE,35|11|-CECECE,-8|14|CECECE",0.9 //紧迫危机
+                If X > 0 Then 
+                    Call Plugin.Media.Play("C:\WINDOWS\Media\Alarm04.wav")
+                Else 
+                    Call Plugin.Media.Play("C:\WINDOWS\Media\Alarm04.wav")
+                    Delay Plugin.Plug365New.RndStart(1000, 2000)
+                    Call Plugin.Media.Play("C:\WINDOWS\Media\Alarm04.wav")
                 End If
             End If
-            If 当前估价 > 5000000 Then 
-                Call Plugin.Media.Play("C:\WINDOWS\Media\Alarm04.wav")
-                Delay Plugin.Plug365New.RndStart(3000, 4000)
-                Call Plugin.Media.Play("C:\WINDOWS\Media\Alarm04.wav")
+            If 手动接手 = 0 Then 
+            Else 
+                If Form1.CheckBox69.Value = 1 Then 
+                    If Form1.ComboBox12.ListIndex = 15 Then 
+                        If 当前估价 > Form1.InputBox6.Text / 1 Then 
+                            MoveTo W+1400,H+740
+                            日志 "估价高于预设 请及时移动鼠标接手"
+                            日志 "如果10S没有接手 本局后面几回合会自动出价"
+                            Call Plugin.Media.Play("C:\WINDOWS\Media\Alarm08.wav")
+                            For i = 1 To 30
+                                If i Mod 10 = 0 Then
+                                    Call Plugin.Media.Play("C:\WINDOWS\Media\Alarm08.wav")
+                                End If
+                                Delay 290
+                                GetCursorPos X, Y
+                                If X <> W + 1400 Then 
+                                    手动接手 = 1
+                                    日志 "接手了 本局后面几回合不再自动出价"
+                                    Goto 开始拍卖
+                                End If
+                                If i = 50 Then 
+                                    日志 "未接手 本局后面几回合将强制自动出价"
+                                    手动接手=0
+                                End If    
+                            Next 
+                        End If
+                    Else
+                        If 当前估价 > Form1.InputBox2.Text / 1 Then 
+                            MoveTo W+1400,H+740
+                            日志 "估价高于预设 请及时移动鼠标接手"
+                            日志 "如果10S没有接手 本局后面几回合会自动出价"
+                            Call Plugin.Media.Play("C:\WINDOWS\Media\Alarm08.wav")
+                            For i = 1 To 30
+                                If i Mod 10 = 0 Then
+                                    Call Plugin.Media.Play("C:\WINDOWS\Media\Alarm08.wav")
+                                End If
+                                Delay 290
+                                GetCursorPos X, Y
+                                If X <> W + 1400 Then 
+                                    手动接手 = 1
+                                    日志 "接手了 本局后面几回合不再自动出价"
+                                    Goto 开始拍卖
+                                End If
+                                If i = 50 Then 
+                                    日志 "未接手 本局后面几回合将强制自动出价"
+                                    手动接手=0
+                                End If    
+                            Next 
+                        End If
+                    End If
+                End If
             End If
-            ////////////////////判断是否使用了单格均价
-            //            If 已经检查单格 = 0 Then 
-            //            Delay 1500
-            //                多点找色 623, 244, 1263, 878, "8CF742", "17|0|63F300,0|15|6EE510,16|15|5DCB02", 0.9//单格绿色
-            //                If X > 0 Then 
-            //                    已经检查单格=1
-            //                    坐标Y = Y-H
-            //                    多点找色EX 1023,坐标Y+10,1132,坐标Y+50,"ACACAC","1|0|858585,3|1|8D8D8D,-1|2|ADADAD,3|2|5D5D5D,-1|3|AEAEAE,1|4|868686,2|4|9C9C9C",0.9,0  //数字超过5位数
-            //                    If X - W > 1100 Then 
-            //                        If 当前估价 < 1310000 Then 
-            //                            日志 "单格价值超过6万 估价等于131万+"&Form1.InputBox14.Text / 1
-            //                            当前估价 = 1310000 + Form1.InputBox14.Text / 1
-            //                            已加心=1 	
-            //                        End If
-            //                    Else 
-            //                        If X - W > 1090 Then 
-            //                            For i=1 to 2
-            //                                多点找色 1023,坐标Y+10, 1043,坐标Y+50,"AEAEAE","6|0|-AEAEAE,-4|1|-AEAEAE,5|2|-AEAEAE,-5|3|-AEAEAE,-1|4|AEAEAE,3|6|AEAEAE,-3|8|AEAEAE,1|9|-AEAEAE,5|9|AEAEAE,-2|11|AEAEAE,1|13|AEAEAE" , 0.9//6
-            //                                If X > 0 Then 
-            //                                    If 当前估价 < 1310000 Then 
-            //                                        日志 "单格价值超过6万 估价等于131万+"&Form1.InputBox14.Text / 1
-            //                                        当前估价 = 1310000 + Form1.InputBox14.Text / 1
-            //                                        已加心=1 
-            //                                    End If
-            //                                    Exit For
-            //                                End If
-            //                                多点找色 1023,坐标Y+10, 1043,坐标Y+50, "AEAEAE","4|0|AEAEAE,8|0|AEAEAE,0|1|AEAEAE,2|4|-AEAEAE,6|5|AEAEAE,10|5|-AEAEAE,0|8|-AEAEAE,4|9|AEAEAE,9|9|-AEAEAE,2|12|AEAEAE,7|13|-AEAEAE", 0.9//7
-            //                                If X > 0 Then 
-            //                                    If 当前估价 < 1310000 Then 
-            //                                        日志 "单格价值超过6万 估价等于131万+"&Form1.InputBox14.Text / 1
-            //                                        当前估价 = 1310000 + Form1.InputBox14.Text / 1
-            //                                        已加心=1 
-            //                                    End If
-            //                                    Exit For
-            //                                End If
-            //                                多点找色 1023,坐标Y+10, 1043,坐标Y+50,"AEAEAE","6|0|-AEAEAE,-4|2|AEAEAE,0|3|-AEAEAE,4|3|AEAEAE,-5|6|-AEAEAE,0|6|AEAEAE,5|6|-AEAEAE,0|9|-AEAEAE,-4|10|AEAEAE,4|10|AEAEAE,0|13|AEAEAE" , 0.9//8
-            //                                If X > 0 Then 
-            //                                    If 当前估价 < 1310000 Then 
-            //                                        日志 "单格价值超过6万 估价等于131万+"&Form1.InputBox14.Text / 1
-            //                                        当前估价 = 1310000 + Form1.InputBox14.Text / 1
-            //                                        已加心=1 
-            //                                    End If
-            //                                    Exit For
-            //                                End If
-            //                                多点找色 1023,坐标Y+10, 1043,坐标Y+50,"AEAEAE","4|1|AEAEAE,1|3|-AEAEAE,-2|4|AEAEAE,3|5|-AEAEAE,6|5|AEAEAE,0|7|AEAEAE,4|9|AEAEAE,7|9|-AEAEAE,-2|11|-AEAEAE,2|12|AEAEAE,6|13|-AEAEAE" , 0.9//9
-            //                                If X > 0 Then 
-            //                                    If 当前估价 < 1310000 Then 
-            //                                        日志 "单格价值超过6万 估价等于131万+"&Form1.InputBox14.Text / 1
-            //                                        当前估价 = 1310000 + Form1.InputBox14.Text / 1
-            //                                        已加心=1 
-            //                                    End If
-            //                                    Exit For
-            //                                End If
-            //                            Next
-            //                        End If
-            //                    End If
-            //                End If
-            //            End If
             ////////////////////////
             日志 "当前估价" & 当前估价
             If 当前回合 = Form1.ComboBox12.ListIndex Then 
                 If 当前估价 < Form1.InputBox2.Text / 1 Then 
                     日志 "第"&当前回合&"回合 估价低于预设退出"
-                    Goto 退出重开	
-                End If
-            End If
-            If 当前回合 = 3 Then 
-                MoveTo W + 1621, H + 495
-                For 12
-                    Delay 15
-                    MouseWheel -2
-                Next
-                For 2
-                    Delay 500
-                    多点找色 1315, 210, 1887, 778, "5E5E5E", "3|4|525252,0|8|5E5E5E,3|12|525252", 0.7//灰色
-                    If X > 0 Then Exit For
-                    多点找色 1315, 210, 1887, 778, "5033C1", "3|5|37149D,0|9|4E2FBF,3|13|37149D", 0.7//红色
-                    If X > 0 Then Exit For
-                    多点找色 1315, 210, 1887, 778, "407EB8", "2|3|316A9C,0|7|407DB7,3|10|2E6494", 0.7//橙色
-                    If X > 0 Then Exit For
-                    多点找色 1315, 210, 1887, 778, "9D4088", "2|5|863073,0|8|983B83,3|12|7E2D6D", 0.7//紫色
-                    If X > 0 Then Exit For
-                    多点找色 1315, 210, 1887, 778, "A8792C", "3|4|865E16,0|8|A7782A,4|11|7E5814", 0.7//蓝色
-                    If X > 0 Then Exit For
-                    多点找色 1315, 210, 1887, 778, "1C8345", "3|6|166F3A,0|11|1C8345,3|16|166F3A", 0.7//绿色
-                    If X > 0 Then Exit For
-                Next
-                If X < 0 Then 
-                    TracePrint "藏品少"
-                    藏品多=0
-                Else 
-                    藏品多=1
-                    TracePrint "藏品多 不执行退出"
-                End If
-                For 15
-                    Delay 15
-                    MouseWheel 2
-                Next
-            End If
-            If Form1.Chec222kBox60.Value = 1 Then //永恒之心模式 开局估价低于6万之间退出.高于按预设出价,后面每轮加价
-                If 当前回合 = 1 Then 
-                    Delay 1500
-                    多点找色 623, 244, 1263, 878, "8CF742", "17|0|63F300,0|15|6EE510,16|15|5DCB02", 0.9 //单格绿色
-                    坐标Y = Y-H
-                    多点找色EX 1023,坐标Y+10,1132,坐标Y+50,"ACACAC","1|0|858585,3|1|8D8D8D,-1|2|ADADAD,3|2|5D5D5D,-1|3|AEAEAE,1|4|868686,2|4|9C9C9C",0.9,0  //数字超过5位数
-                    If X - W > 1100 Then 
-                        日志 "单格价值超过10W"
+                    Rem 退出重开
+                    随机数 = Plugin.Plug365New.RndStart(0, 2)
+                    If 随机数 = 0 Then 
                     Else 
-                        If X - W > 1090 Then 
-                            For i=1 to 2
-                                多点找色 1023,坐标Y+10, 1043,坐标Y+50,"AEAEAE","6|0|-AEAEAE,-4|1|-AEAEAE,5|2|-AEAEAE,-5|3|-AEAEAE,-1|4|AEAEAE,3|6|AEAEAE,-3|8|AEAEAE,1|9|-AEAEAE,5|9|AEAEAE,-2|11|AEAEAE,1|13|AEAEAE" , 0.9//6
-                                If X > 0 Then 
-                                    日志 "单格价值超过6W"
-                                    Exit For
-                                End If
-                                多点找色 1023,坐标Y+10, 1043,坐标Y+50, "AEAEAE","4|0|AEAEAE,8|0|AEAEAE,0|1|AEAEAE,2|4|-AEAEAE,6|5|AEAEAE,10|5|-AEAEAE,0|8|-AEAEAE,4|9|AEAEAE,9|9|-AEAEAE,2|12|AEAEAE,7|13|-AEAEAE", 0.9//7
-                                If X > 0 Then 
-                                    日志 "单格价值超过7W"
-                                    Exit For
-                                End If
-                                多点找色 1023,坐标Y+10, 1043,坐标Y+50,"AEAEAE","6|0|-AEAEAE,-4|2|AEAEAE,0|3|-AEAEAE,4|3|AEAEAE,-5|6|-AEAEAE,0|6|AEAEAE,5|6|-AEAEAE,0|9|-AEAEAE,-4|10|AEAEAE,4|10|AEAEAE,0|13|AEAEAE" , 0.9//8
-                                If X > 0 Then 
-                                    日志 "单格价值超过8W"
-                                    Exit For
-                                End If
-                                多点找色 1023,坐标Y+10, 1043,坐标Y+50,"AEAEAE","4|1|AEAEAE,1|3|-AEAEAE,-2|4|AEAEAE,3|5|-AEAEAE,6|5|AEAEAE,0|7|AEAEAE,4|9|AEAEAE,7|9|-AEAEAE,-2|11|-AEAEAE,2|12|AEAEAE,6|13|-AEAEAE" , 0.9//9
-                                If X > 0 Then 
-                                    日志 "单格价值超过9W"
-                                    Exit For
-                                End If
-                                If i = 2 Then 
-                                    日志 "单格价值小于六万 没永恒之心 直接退出"
-                                    For 60
-                                        Delay 1000
-                                        多点找色 283,77,1709,98, "F5F5F5","-1|0|-F5F5F5,6|0|F5F5F5,7|0|-F5F5F5,0|6|F5F5F5,5|6|F5F5F5,5|7|-F5F5F5,-1|11|F5F5F5", 1
-                                        If X > 0 Then 
-                                            Exit For
-                                        End If
-                                        多点找色 1398,945,1684,1025,"2C2C2C","9|0|2C2C2C,18|0|2C2C2C,0|4|D5D5D5,9|4|D6D6D6,19|4|D8D8D8,-1|9|2C2C2C,19|9|2C2C2C,9|15|D9D9D9,0|19|2C2C2C,15|19|2C2C2C",0.7//开始匹配
-                                        If X > 0 Then 
-                                            Exit For
-                                        End If
-                                        KeyPress "ESC", 1
-                                        Delay 1000
-                                        MoveTo W + 1160, H + 710
-                                        Delay 100
-                                        LeftClick 3
-                                    Next
-                                    Goto 重开
-                                End If
-                            Next
-                        Else 
-                            日志 "单格价值小于六万 没永恒之心 直接退出"
-                            Rem 退出重开
-                            移动点击 69, 984, 800
-                            移动点击 501,884, 500
-                            移动点击 673,571, 200
-                            For 60
-                                Delay 1000
-                                多点找色 283,77,1709,98, "F5F5F5","-1|0|-F5F5F5,6|0|F5F5F5,7|0|-F5F5F5,0|6|F5F5F5,5|6|F5F5F5,5|7|-F5F5F5,-1|11|F5F5F5", 1
-                                If X > 0 Then 
-                                    Exit For
-                                End If
-                                多点找色 1398,945,1684,1025,"2C2C2C","9|0|2C2C2C,18|0|2C2C2C,0|4|D5D5D5,9|4|D6D6D6,19|4|D8D8D8,-1|9|2C2C2C,19|9|2C2C2C,9|15|D9D9D9,0|19|2C2C2C,15|19|2C2C2C",0.7//开始匹配
-                                If X > 0 Then 
-                                    Exit For
-                                End If
-                                KeyPress "ESC", 1
-                                Delay 1000
-                                MoveTo W + 1160, H + 710
-                                Delay 100
-                                LeftClick 3
-                            Next
-                            Goto 重开
-                        End If
-                        当前估价=Form1.InputBox2.Text/1
+                    移动点击 69, 984, 800
+                    随机数 = Plugin.Plug365New.RndStart(0, 1)
+                    If 随机数 = 0 Then 
+                        移动点击 501,884, 500
+                    ElseIf 随机数 = 1 Then 
+                        移动点击 600,870, 500	
                     End If
+                    随机数 = Plugin.Plug365New.RndStart(0, 1)
+                    If 随机数 = 0 Then 
+                        移动点击 147,553, 200
+                    ElseIf 随机数 = 1 Then 
+                        移动点击 321,559, 500
+                    ElseIf 随机数 = 2 Then 
+                        移动点击 501,555, 500
+                    ElseIf 随机数 = 3 Then 
+                        移动点击 677,562, 500
+                    ElseIf 随机数 = 4 Then 
+                        移动点击 135,694, 500
+                    ElseIf 随机数 = 5 Then 
+                        移动点击 313,706, 500
+                    End If
+                    End If
+                    For 60
+                        Delay 1000
+                        多点找色 283,77,1709,98, "F5F5F5","-1|0|-F5F5F5,6|0|F5F5F5,7|0|-F5F5F5,0|6|F5F5F5,5|6|F5F5F5,5|7|-F5F5F5,-1|11|F5F5F5", 1
+                        If X > 0 Then 
+                            Exit For
+                        End If
+                        多点找色 1398,945,1684,1025,"2C2C2C","9|0|2C2C2C,18|0|2C2C2C,0|4|D5D5D5,9|4|D6D6D6,19|4|D8D8D8,-1|9|2C2C2C,19|9|2C2C2C,9|15|D9D9D9,0|19|2C2C2C,15|19|2C2C2C",0.7//开始匹配
+                        If X > 0 Then 
+                            Exit For
+                        End If
+                        KeyPress "ESC", 1
+                        Delay 1000
+                        MoveTo W + 1160, H + 710
+                        Delay 100
+                        LeftClick 3
+                    Next
+                    Goto 重开	
                 End If
             End If
-            If 当前估价 < 1000000 Then 
-                出价 = Form1.InputBox6.Text / 100 * 当前估价
-            ElseIf 当前估价 < 2000000 Then
-                出价=Form1.InputBox8.Text/100*当前估价    
-            ElseIf 当前估价 < 5000000 Then
-                出价=Form1.InputBox12.Text/100*当前估价
-            ElseIf 当前估价 < 10000000 Then
-                出价=Form1.InputBox9.Text/100*当前估价
-            ElseIf 当前估价 < 20000000 Then
-                出价 = Form1.InputBox10.Text / 100 * 当前估价
-            ElseIf 当前估价 > 20000000 Then
-                出价=Form1.InputBox11.Text/100*当前估价    
+            多点找色 923,936,1028,968,"CECECE","-14|1|CECECE,17|2|CECECE,59|2|CECECE,34|3|-CECECE,17|4|-CECECE,29|5|CECECE,38|5|CECECE,58|5|-CECECE,53|6|-CECECE,6|7|CECECE,-11|9|CECECE,16|9|-CECECE,49|9|CECECE,35|11|-CECECE,-8|14|CECECE",0.9 //紧迫危机
+            If X > 0 Then 
+            TracePrint "紧迫危机不翻看了"
+            Else 
+                If 当前回合 = 3 Then 
+                    MoveTo W + 1621, H + 495
+                    For 12
+                        Delay 15
+                        MouseWheel -2
+                    Next
+                    For 2
+                        Delay 500
+                        多点找色 1315, 210, 1887, 778, "5E5E5E", "3|4|525252,0|8|5E5E5E,3|12|525252", 0.7//灰色
+                        If X > 0 Then Exit For
+                        多点找色 1315, 210, 1887, 778, "5033C1", "3|5|37149D,0|9|4E2FBF,3|13|37149D", 0.7//红色
+                        If X > 0 Then Exit For
+                        多点找色 1315, 210, 1887, 778, "407EB8", "2|3|316A9C,0|7|407DB7,3|10|2E6494", 0.7//橙色
+                        If X > 0 Then Exit For
+                        多点找色 1315, 210, 1887, 778, "9D4088", "2|5|863073,0|8|983B83,3|12|7E2D6D", 0.7//紫色
+                        If X > 0 Then Exit For
+                        多点找色 1315, 210, 1887, 778, "A8792C", "3|4|865E16,0|8|A7782A,4|11|7E5814", 0.7//蓝色
+                        If X > 0 Then Exit For
+                        多点找色 1315, 210, 1887, 778, "1C8345", "3|6|166F3A,0|11|1C8345,3|16|166F3A", 0.7//绿色
+                        If X > 0 Then Exit For
+                    Next
+                    If X < 0 Then 
+                        TracePrint "藏品少"
+                        藏品多=0
+                    Else 
+                        藏品多=1
+                        TracePrint "藏品多 不执行退出"
+                    End If
+                    For 15
+                        Delay 15
+                        MouseWheel 2
+                    Next
+                End If
+            End If
+            If 当前估价 < Form1.Input价格1.Text *10000 Then 
+                出价 = Form1.Input百分1.Text / 100 * 当前估价
+            ElseIf 当前估价 < Form1.Input价格3.Text *10000 Then
+                出价 = Form1.Input百分2.Text / 100 * 当前估价
+            ElseIf 当前估价 < Form1.Input价格4.Text *10000 Then
+                出价 = Form1.Input百分3.Text / 100 * 当前估价
+            ElseIf 当前估价 < Form1.Input价格5.Text *10000 Then
+                出价 = Form1.Input百分4.Text / 100 * 当前估价
+            ElseIf 当前估价 < Form1.Input价格6.Text *10000 Then
+                出价 = Form1.Input百分5.Text / 100 * 当前估价
+            ElseIf 当前估价 > Form1.Input价格6.Text *10000 Then
+                出价 = Form1.Input百分6.Text / 100 * 当前估价
             Else 
                 出价=666
-            End If  
+            End If
+            TracePrint "出价"&出价
             Delay Plugin.Plug365New.RndStart(500, 700)
-
             移动点击 1748, 1008, 100
             Rem 清空重输入
             重输次数 = 重输次数 + 1
@@ -736,25 +806,345 @@ Sub 拍卖
                 当前出价 = Form1.InputBox2.Text/1
             End If
             ' 如果是估价模式，且估价大于当前出价，就用估价
-            If Form1.CheckBox58.Value = 1 Then
-                If 估价 > 当前出价 Then
-                    当前出价 = 估价
-                    日志 "估价高于当前价，使用估价"
-                End If
+            // If Form1.CheckBox58.Value = 1 Then
+            If 估价 > 当前出价 Then
+                当前出价 = 估价
+                日志 "估价高于当前价，使用估价"
             End If
-            If 当前回合 = Form1.ComboBox12.ListIndex - 9 and Form1.ComboBox12.ListIndex > 10 Then 
+            // End If
+            If 当前回合 = Form1.ComboBox12.ListIndex - 9 and Form1.ComboBox12.ListIndex > 10 and 估价<Form1.InputBox2.Text/1 Then 
                 当前出价 = 估价
             End If
+            TracePrint "出价" & 当前出价
             If 已加心 = 0 Then
-                多点找色 1302, 196, 1891, 787, "290D7B", "31|0|220A69,17|2|FFFFFF,6|6|FFFFFF,19|8|FFFFE7,11|11|FF988B,23|16|FFFF7A,4|24|220969,31|24|220A69", 0.8
+                //多点找色 1302, 196, 1891, 787, "290D7B", "31|0|220A69,17|2|FFFFFF,6|6|FFFFFF,19|8|FFFFE7,11|11|FF988B,23|16|FFFF7A,4|24|220969,31|24|220A69", 0.8
+                早柚找色 1260, 200, 1880, 832, "260C73", "16|1|FFFFFF,27|4|FFFB7C,4|6|FFFFFF,22|10|FF5C12,12|12|FFCBBD,22|15|FFFF8E,2|19|220A69,29|20|220969", 0.96, 0, "00FF00", 1 //心
                 If X > 0 Then 
                     已加心 = 1
                     当前出价 = 当前出价 + Form1.InputBox14.Text / 1
                     日志 "发现永恒之心+"&Form1.InputBox14.Text / 1
                 End If
+                For 1
+If InStr(Form1.InputBox发现藏品.Text, "古旧手提箱") > 0 Then 
+    早柚找色 1260, 200, 1880, 832, "A29A89","-36|14|ADAC9D,-27|20|BAB6A1,-2|25|A5A594,35|35|AAA18F,40|43|5F4942,-30|45|404C63,4|50|D7F6FF,9|65|6B584F", 0.96, 0, "00FF00", 1 //手提箱
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现古旧手提箱+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "未知门禁卡") > 0 Then 
+    早柚找色 1262, 264, 1828, 832,"403539","45|10|CFDDE7,-2|17|94D2F7,19|24|B0CEE1,-16|29|483C3E,4|34|9CCEE7",0.96, 0, "00FF00", 1//门禁卡
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现未知门禁卡+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "便携式折叠屏") > 0 Then 
+    早柚找色 1262, 264, 1828, 832,"3E3B40","-43|22|575457,18|27|64453A,35|34|735994,-21|49|848284,5|49|231944",0.96, 0, "00FF00", 1//便携式折叠屏
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现便携式折叠屏+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "曜目权柄") > 0 Then 
+    早柚找色 1262, 264, 1828, 832,"332D32","21|0|312C31,50|0|312A2D,73|0|2B262B,196|5|301CAB,173|6|96DFFD",0.96, 0, "00FF00", 1//权柄
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现曜目权柄+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "泪滴") > 0 Then 
+    早柚找色 1262, 264, 1828, 832,"FADBCC","-10|3|220969,9|3|220969,-1|10|FFE8D9,5|11|FDDED1,-15|17|260C73,-3|18|FDB798,2|22|EFC3C6,-7|25|E04E44,12|29|240A6D",0.96, 1, "00FF00", 1//泪滴
+    If X > 0 Then
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现泪滴+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "酷辣辣辣条") > 0 Then 
+    早柚找色 1260, 200, 1880, 832, "1979EA","7|8|1057C2,-11|10|DEE5E4,-20|13|240A6D,-19|23|3131BF,-23|29|DCDEDC,-24|37|30108C,0|40|220969", 0.96, 0, "00FF00", 1 //辣条
+    If X > 0 Then
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现酷辣辣辣条+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "烟云盏") > 0 Then 
+    早柚找色 1262, 264, 1828, 832, "9E5A80", "27|0|E3AFD3,26|6|A16694,2|12|F6E1CD,13|14|E9C2AD", 0.96, 0, "00FF00", 1//烟云盏
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现烟云盏+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "最爱的披萨") > 0 Then 
+    早柚找色 1262, 264, 1828, 832, "EFFF00", "30|0|FF0052,16|1|F7FB1D,21|3|CA04F6,-13|18|FF5001", 0.96, 0, "00FF00", 1//最爱的披萨
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现最爱的披萨+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "储钱小哼") > 0 Then 
+    早柚找色 1262, 264, 1828, 832,"845ECE","53|6|C3B1F7,22|47|B58EDC,50|52|A57ED6,50|53|A47CD5,97|65|9C68BB,100|126|9B4DBA",0.96, 0, "00FF00", 1//猪
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现储钱小哼+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "鲸歌") > 0 Then 
+    早柚找色 1262, 264, 1828, 832,"DE9A9C","12|42|FFFFBD,82|44|AD6531,80|97|2A39FA,-1|108|202DFF,26|130|1713F0",0.96, 0, "00FF00", 1//鲸
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现鲸歌+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "图特U盘") > 0 Then 
+    早柚找色 1262,264,1828,832,"220969","6|5|373850,27|7|262323,39|7|98773A,15|11|211D1E,-11|16|B8EDFF",0.96, 0, "00FF00", 1//U盘
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现图特U盘+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "几何摆件") > 0 Then 
+    早柚找色 1262,264,1828,832,"7BDBF8","1|7|208DDD,-7|11|3CADD9,7|13|85C2D0,3|32|492437,-8|34|622B1F",0.96, 0, "00FF00", 1//几何摆件
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现几何摆件+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "混沌谜核") > 0 Then 
+    早柚找色 1262,264,1828,832,"30108C","-24|7|B7F7FB,-3|7|B0FCFF,-25|22|2E89B5,1|25|1F578E,-26|35|260C73",0.96, 0, "00FF00", 1//混沌迷核
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现混沌谜核+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "吨吨锤") > 0 Then 
+    早柚找色 1262,264,1828,832,"80AAC8","11|10|A1F3F7,-18|21|BDB739,34|45|478DE1,-22|79|262C2C,-39|102|327ABD",0.96, 0, "00FF00", 1//吨吨锤
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现吨吨锤+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "家用游戏机") > 0 Then 
+    早柚找色 1262,264,1828,832,"453532","-17|17|68564D,58|25|5A4542,-9|82|4F3E3C,33|91|312323,-5|104|FFFEFD",0.96, 0, "00FF00", 1//家用游戏机
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现家用游戏机+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "古旧摆钟") > 0 Then 
+    早柚找色 1262,264,1828,832,"2C4D8C","27|21|FFFFFF,14|33|FFFFFF,35|71|10234F,19|82|76B7D0,19|99|7DE1F1",0.96, 0, "00FF00", 1//古旧摆钟
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现古旧摆钟+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "白龙王") > 0 Then 
+    早柚找色 1262,264,1828,832,"012EBD","8|4|FFDCA5,15|6|1E04D1,11|17|FFD794,13|30|F7DF94,15|43|F8DE9E",0.96, 0, "00FF00", 1//白龙王
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现白龙王+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "细颈莲纹瓶") > 0 Then 
+    早柚找色 1262,264,1828,832,"FFFFFF","-1|14|F0E0D3,7|29|EFE0A5,12|38|7C2001,4|49|E5C377,-7|57|C6A247",0.96, 0, "00FF00", 1//细颈连纹瓶
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现细颈莲纹瓶+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "霜铁交响") > 0 Then 
+    早柚找色 1262,264,1828,832,"3DCBF2","0|1|3CCCF2,42|3|2F78DD,2|16|40D3F6,32|33|5CA4DF,3|92|6537B5",0.96, 0, "00FF00", 1//薯条
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现霜铁交响+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "摇星") > 0 Then 
+    早柚找色 1262,264,1828,832,"438AD3","-38|38|335BAF,-30|39|436ABD,-17|57|395DB5,-46|59|294091,7|62|C5BCC5",0.96, 0, "00FF00", 1//摇星
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现摇星+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "一簇幽火") > 0 Then 
+    早柚找色 1262,264,1828,832,"FFDF98","21|1|D4905C,10|11|FFAE59,32|51|EBD87E,4|55|95B6CD,13|65|606877",0.96, 0, "00FF00", 1//一簇幽火
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现一簇幽火+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "鸣佩") > 0 Then 
+    早柚找色 1262,264,1828,832,"D9EDC5","5|6|C8EE8F,29|6|C5E5A3,-4|9|88B849,26|18|97CC49,18|22|8BB761",0.96, 0, "00FF00", 1//鸣佩
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现鸣佩+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "永生花环") > 0 Then 
+    早柚找色 1262,264,1828,832,"7391B5","31|23|7387DD,-4|37|6BB42B,18|43|D1BAEF,-14|49|51BBE8,10|53|7D8DF7",0.96, 0, "00FF00", 1//永生花环
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现永生花环+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "崭新限量排球") > 0 Then 
+    早柚找色 1262,264,1828,832,"7BEFEF","-13|20|5AE3E7,4|22|E78B75,41|31|50CDCC,29|41|B1A8A5,16|44|A74D42",0.96, 0, "00FF00", 1//排球
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现崭新限量排球+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "莹碧翡翠") > 0 Then 
+    早柚找色 1262,264,1828,832,"77F1AF","3|14|2BB956,3|30|269D3C,0|75|4A7125,12|76|526921,7|91|525E1E",0.96, 0, "00FF00", 1//翡翠
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现莹碧翡翠+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "K01模型") > 0 Then 
+    早柚找色 1262,264,1828,832,"FFFFFF","72|0|FFFFFF,73|10|171464,-12|17|4D45C0,89|26|5A5552,-12|53|4F4EB3",0.96, 0, "00FF00", 1//K01模型
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现K01模型+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "酥酥酥天丼") > 0 Then 
+    早柚找色 1262,264,1828,832,"39A9F7","5|6|2762CE,5|7|04299B,-13|13|A9F8FD,-5|17|2BB5F7,9|18|00D7AA",0.96, 0, "00FF00", 1//酥酥酥
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现酥酥酥天丼+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "他山之石") > 0 Then 
+    早柚找色 1262,264,1828,832,"AA477C","-9|9|220969,1|13|FBA4D6,10|23|F2C6E8,-14|26|2C0E82,6|33|FFFFFF,14|42|FDBFF5,24|44|37149D",0.96, 1, "00FF00", 1//他山之石
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现他山之石+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "九格小食") > 0 Then 
+    早柚找色 1262,264,1828,832,"82D8FF","29|2|26BA71,-19|8|2147F8,43|13|0F81F6,-5|19|63D1C7,30|22|C2EFFE",0.96, 0, "00FF00", 1//九格小食
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现九格小食+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "家用电影机") > 0 Then 
+    早柚找色 1262,264,1828,832,"9A827A","13|19|69554E,8|35|907872,105|36|5C4841,107|55|220969,17|85|A9732D,108|85|4E3930,60|101|513936,-8|104|65483F",0.96, 0, "00FF00", 1//家用电影机
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现家用电影机+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "乐园巧克力") > 0 Then 
+    早柚找色 1262,264,1828,832,"A7E1F0","0|36|2A438C,-27|49|A8DBEE,-2|73|31407B,41|78|67AAE8,-37|79|85CBE9,41|79|6AB2E4,40|95|2E2D55,-37|96|414988,1|96|2F3260",0.96, 0, "00FF00", 1//乐园巧克力
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现乐园巧克力+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "守望者") > 0 Then 
+    早柚找色 1262,264,1828,832,"220969","-3|10|9CADBA,13|23|9BA9B4,-7|36|536475,16|53|CEDBE3,19|63|30108B,-14|68|7893A6,13|99|BFD1DC,14|107|220969",0.96, 0, "00FF00", 1//守望者
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现守望者+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "夜光杯") > 0 Then 
+    早柚找色 1262,264,1828,832,"F6FAFF","-35|50|3E8A6F,-1|51|3567BF,40|54|428E73,-51|72|42B4C3,-1|82|1B198F,25|82|3D41C4,-15|95|292FCC,-2|119|E4E4FE",0.96, 0, "00FF00", 1//
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现夜光杯+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "翠刃") > 0 Then 
+    早柚找色 1262,264,1828,832,"94E3F7","-101|9|C6A243,-4|10|D9E183,-80|15|919131,26|19|DED77B,15|20|5BB7E0,-8|22|220969,-67|25|A2D270,-49|29|220A69",0.96, 0, "00FF00", 1//
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现翠刃+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "金锦鲤雕像") > 0 Then 
+    早柚找色 1262,264,1828,832,"B3FBFF","83|29|0BADE5,-30|36|47D8FF,113|40|4DC1EF,11|58|55E6F7,106|74|139CEC,55|75|220969,-3|139|0272A7,63|142|00BDFF",0.96, 0, "00FF00", 1//
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "金锦鲤雕像+"&Form1.InputBox6.Text / 1
+    End If
+End If
+
+
+If InStr(Form1.InputBox发现藏品.Text, "Pendragon模型") > 0 or InStr(Form1.InputBox发现藏品.Text, "保时捷") > 0 Then 
+    早柚找色 1262,264,1828,832,"4F3723","-57|14|513722,41|25|4F3F30,-73|31|E5C9B3,-129|36|AA8974,-149|55|B48C6B,6|55|120F05,-69|89|634D39,-137|90|21221D",0.96, 0, "00FF00", 1//
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现Pendragon模型+"&Form1.InputBox6.Text / 1
+    End If
+End If
+If InStr(Form1.InputBox发现藏品.Text, "超级储存盘") > 0 Then 
+    早柚找色 1262,264,1828,832,"2D0F83","41|9|D3C0BB,50|13|290D7A,9|17|D6C6C0,-39|20|260B73,22|20|D6C6C0,-27|21|CBBFBD,-10|24|BDADA7,9|37|30108C",0.96, 0, "00FF00", 1//
+    If X > 0 Then 
+        已加心 = 1
+        当前出价 = 当前出价 + Form1.InputBox6.Text / 1
+        日志 "发现超级储存盘+"&Form1.InputBox6.Text / 1
+    End If
+End If
+Next
             End If
-            当前出价 = (当前出价 \ 1000) * 1000 + 0
+            早柚找色 1260, 200, 1880, 832, "1979EA","7|8|1057C2,-11|10|DEE5E4,-20|13|240A6D,-19|23|3131BF,-23|29|DCDEDC,-24|37|30108C,0|40|220969", 0.92, 0, "00FF00", 1 //辣条
+            If X > 0 and Form1.InputBox5.Text = 9998 Then 
+                已加心 = 1
+                当前出价 = 当前出价 + 200000
+                日志 "发现辣条+200000"
+            End If
+            随机数 = Plugin.Plug365New.RndStart(0, 1)
+            If 随机数 = 0 Then 
+                随机数 = Plugin.Plug365New.RndStart(0, 1)
+                If 随机数 = 0 Then 
+                    当前出价 = (当前出价 \ 1000) * 1000 + 0
+                ElseIf 随机数 = 1 Then 
+                    当前出价 = (当前出价 \ 1000) * 1000 + 0520
+                End If
+            Else 
+                千位 = (当前出价 \ 1000) Mod 10
+                当前出价 = (当前出价 \ 1000) * 1000 + 千位 * 111
+            End If
             ' 输出并点击输入
+            实际出价= 当前出价
             日志 "出价" & 当前出价
             For i = 1 To Len(当前出价)
                 If 月卡界面 = 1 Then 
@@ -765,30 +1155,58 @@ Sub 拍卖
                 y = H + numY(n)
                 MoveTo x, y
                 LeftClick 1
-                Delay 250
+                Delay 190
                 多点找色 1239, 789, 1392, 853, "798A5D", "0|1|798A5D,1|1|798A5D", 0.8//绿色
-                If X > 0 and i <> 6 Then 
+                If X > 0 and i < 6 Then 
                     日志 "出现意外 重新输入"
                     Goto 清空重输入
                 End If
                 多点找色 1239, 789, 1392, 853, "8A4376", "0|1|8A4376,1|1|8A4376", 0.8//紫色
-                If X > 0 and i <> 7 Then 
+                If X > 0 and i < 7 Then 
                     日志 "出现意外 重新输入"
                     Goto 清空重输入
                 End If
                 多点找色 1239, 789, 1392, 853, "323DA7", "0|1|323DA7,1|1|323DA7", 0.8//红色
-                If X > 0 and i <> 8 Then 
+                If X > 0 and i < 8 Then 
                     日志 "出现意外 重新输入"
                     Goto 清空重输入
                 End If
             Next
-            重输次数 = 0
-            ' 每轮结束后都加随机值
-            If 已加心 = 1 or 藏品多=1 Then 
-                当前出价 = 当前出价 + Plugin.Plug365New.RndStart(当前出价 / 30, 当前出价 / 25)
-            Else 
-                当前出价 = 当前出价 + Plugin.Plug365New.RndStart(当前出价 / 60, 当前出价 / 50)
+            Delay 500
+            数字识别 1158, 744, 1451, 810, 1
+            If 数字 > 当前出价 Then 
+                    日志 "出现意外 重新输入"
+                    Goto 清空重输入
             End If
+            重输次数 = 0
+            Select Case 当前回合
+            Case 1
+                If 已加心 = 1 or 藏品多=1 Then 
+                    当前出价 = 当前出价 + 当前出价*Form1.Input加价1.Text/100*2
+                Else 
+                    当前出价 = 当前出价 + 当前出价*Form1.Input加价1.Text/100
+                End If
+            Case 2
+                If 已加心 = 1 or 藏品多=1 Then 
+                    当前出价 = 当前出价 + 当前出价*Form1.Input加价2.Text/100*2
+                Else 
+                    当前出价 = 当前出价 + 当前出价*Form1.Input加价2.Text/100
+                End If
+            Case 3
+                If 已加心 = 1 or 藏品多=1 Then 
+                    当前出价 = 当前出价 + 当前出价*Form1.Input加价3.Text/100*2
+                Else 
+                    当前出价 = 当前出价 + 当前出价*Form1.Input加价3.Text/100
+                End If
+            Case 4
+                If 已加心 = 1 or 藏品多=1 Then 
+                    当前出价 = 当前出价 + 当前出价*Form1.Input加价4.Text/100*2
+                Else 
+                    当前出价 = 当前出价 + 当前出价*Form1.Input加价4.Text/100
+                End If
+            End Select
+            
+            
             MoveTo W+1320, H+962
             Delay 100
             LeftClick 1
